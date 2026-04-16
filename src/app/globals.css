@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap');
+
+:root {
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Courier Prime', monospace;
+  --color-void: #050508;
+  --color-teal: #14b8a6;
+  --color-gold: #fbbf24;
+  --color-ember: #f97316;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #050508;
+  color: #e2e8f0;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #050508; }
+::-webkit-scrollbar-thumb { background: #14b8a6; border-radius: 2px; }
+
+/* ── Fade-in animation ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── CRT scanline overlay ── */
+.crt-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.08) 3px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Teal glow ── */
+.teal-glow {
+  text-shadow: 0 0 20px rgba(20, 184, 166, 0.8), 0 0 40px rgba(20, 184, 166, 0.4);
+}
+
+/* ── Gold glow ── */
+.gold-glow {
+  text-shadow: 0 0 20px rgba(251, 191, 36, 0.8), 0 0 40px rgba(251, 191, 36, 0.4);
+}
+
+/* ── VHS badge ── */
+.vhs-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(20, 184, 166, 0.4);
+  padding: 2px 8px;
+  background: rgba(20, 184, 166, 0.08);
+}
+
+/* ── Equalizer bars ── */
+.eq-bar {
+  display: inline-block;
+  width: 3px;
+  background: #14b8a6;
+  border-radius: 1px;
+  transform-origin: bottom;
+  animation: equalizer 1.2s ease-in-out infinite;
+}
+.eq-bar:nth-child(2) { animation-delay: 0.1s; height: 16px; }
+.eq-bar:nth-child(3) { animation-delay: 0.25s; height: 22px; }
+.eq-bar:nth-child(4) { animation-delay: 0.05s; height: 14px; }
+.eq-bar:nth-child(5) { animation-delay: 0.3s; height: 20px; }
+
+@keyframes equalizer {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+/* ── Vinyl record spin ── */
+.vinyl-spin {
+  animation: spin 6s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Tape hiss effect (shimmer) ── */
+.tape-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 184, 166, 0) 0%,
+    rgba(20, 184, 166, 0.15) 50%,
+    rgba(20, 184, 166, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: tapeShimmer 2.5s ease-in-out infinite;
+}
+@keyframes tapeShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Card hover ── */
+.archive-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.archive-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 32px rgba(20, 184, 166, 0.2), 0 0 8px rgba(20, 184, 166, 0.1);
+}
+
+/* ── Btn ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+.btn-teal {
+  background: #14b8a6;
+  color: #050508;
+}
+.btn-teal:hover {
+  background: #2dd4bf;
+  box-shadow: 0 0 24px rgba(20, 184, 166, 0.5);
+}
+.btn-outline {
+  background: transparent;
+  color: #14b8a6;
+  border: 1px solid #14b8a6;
+}
+.btn-outline:hover {
+  background: rgba(20, 184, 166, 0.12);
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
+}
+.btn-gold {
+  background: #fbbf24;
+  color: #050508;
+}
+.btn-gold:hover {
+  background: #fcd34d;
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.5);
+}
