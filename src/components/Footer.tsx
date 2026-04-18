@@ -3,8 +3,8 @@
 const NAV_LINKS = [
   { label: 'Live', href: '#live' },
   { label: 'Archive', href: '#archive' },
+  { label: 'Grateful Moments', href: '#grateful-moments', amber: true },
   { label: 'KIDKIDZ', href: '#kidkidz' },
-  { label: 'Schedule', href: '#schedule' },
   { label: 'Radio Player', href: '#radio-player' },
 ];
 
@@ -63,8 +63,12 @@ export default function Footer() {
         <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-8">
           {NAV_LINKS.map((l) => (
             <a key={l.href} href={l.href}
-              className="font-mono text-xs tracking-widest uppercase text-text-dim hover:text-teal-400 transition-colors">
-              {l.label}
+              className={`font-mono text-xs tracking-widest uppercase transition-colors ${
+                (l as {amber?: boolean}).amber
+                  ? 'text-amber-700 hover:text-amber-400'
+                  : 'text-text-dim hover:text-teal-400'
+              }`}>
+              {(l as {amber?: boolean}).amber ? '🌻 ' : ''}{l.label}
             </a>
           ))}
         </div>

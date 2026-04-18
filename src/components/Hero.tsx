@@ -70,7 +70,7 @@ export default function Hero() {
 
         {/* Tagline */}
         <p className="font-mono text-xs tracking-[0.25em] uppercase text-teal-600 mb-2">
-          23 Years · 1998 – Present
+          23 Years · 1998 – Present · Two Streams
         </p>
 
         {/* Equalizer */}
@@ -84,24 +84,43 @@ export default function Hero() {
           <span className="eq-bar" style={{ animationDelay: '0.2s', height: '22px' }} />
         </div>
 
+        {/* Two-stream badges */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-5">
+          <span className="flex items-center gap-2 px-3 py-1.5 border border-teal-500/30 rounded text-xs font-mono text-teal-400 bg-teal-500/05">
+            ⚡ KIND Radio — Electronic &amp; Dance
+          </span>
+          <span className="flex items-center gap-2 px-3 py-1.5 border rounded text-xs font-mono"
+            style={{ color: '#f59e0b', borderColor: 'rgba(245,158,11,0.3)', background: 'rgba(245,158,11,0.05)' }}>
+            🌻 Grateful Moments — Jam &amp; Dead-Centered
+          </span>
+        </div>
+
         {/* Subheadline */}
         <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-3 leading-relaxed">
-          We&apos;re back on air. Live sets twice a week from KIND Studios — plus exclusive archive recordings from <span className="text-teal-400 font-semibold">1998–2012</span> that have never been heard in over 20 years.
+          We&apos;re back on air. Two streams — electronic music and 54 years of jam band history — plus exclusive archives from <span className="text-teal-400 font-semibold">1998–2012</span> and vault recordings dating to <span style={{ color: '#f59e0b' }} className="font-semibold">1972</span>.
         </p>
-        <p className="text-sm font-mono text-teal-700 tracking-wide mb-10">
-          KIDKIDZ · Live from KIND Studios · Electronic / Dance / Underground
+        <p className="text-sm font-mono text-teal-700 tracking-wide mb-8">
+          KIDKIDZ · Live from KIND Studios · Electronic / Dance / Jam / Underground
         </p>
 
-        {/* CTA buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        {/* CTA buttons — primary row */}
+        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-3">
           <a href="#live" className="btn btn-teal text-base">
             <span>⏺</span> Tune In Live
           </a>
           <a href="#archive" className="btn btn-outline text-base">
-            <span>📼</span> Explore Archive
+            <span>📼</span> KIND Archive
           </a>
           <a href="#radio-player" className="btn btn-gold text-base">
             <span>📻</span> 24/7 Radio
+          </a>
+        </div>
+        {/* Grateful Moments CTA */}
+        <div className="flex justify-center">
+          <a href="#grateful-moments"
+            className="btn text-sm px-6 py-3 border rounded"
+            style={{ color: '#f59e0b', borderColor: 'rgba(245,158,11,0.4)', background: 'rgba(245,158,11,0.06)' }}>
+            <span>🌻</span> Grateful Moments — 1972 to Now
           </a>
         </div>
 
